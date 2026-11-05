@@ -15,7 +15,14 @@ const exampleTruck = {
 console.log("Step 1:", exampleTruck.describe());   // Welcome to Taco Rocket!
 
 // TODO: Make an object for YOUR truck with a name and a describe() method that uses this.name.
+const myTruck = {
+  name: "Waffle Wagon",
+  describe: function () {
+    return "Welcome to " + this.name + "!";
+  }
+}
 // TODO: Log the result of calling describe().
+console.log("Step 1:", myTruck.describe());
 
 
 // ---------- Step 2: Compare with an arrow function ----------
@@ -43,6 +50,12 @@ console.log("Step 3 object:", exampleParsed);
 console.log("Step 3 price:", exampleParsed.price);
 
 // TODO: Write a JSON string for one of YOUR menu items. Parse it. Log one property.
+const myJson = '{"name": "classic waffle", "price": 6.5 }';
+const myParsed = JSON.parse(myJson);
+console.log("Step 3: text:", myJson);
+// console.log("Step 3:", myJson.price);
+console.log("Step 3:", myParsed);
+console.log("Step 3:", myParsed.price);
 
 
 // ---------- Step 4: JavaScript → JSON text ----------
@@ -51,8 +64,24 @@ const exampleBack = JSON.stringify(exampleParsed);
 console.log("Step 4:", exampleBack, typeof exampleBack);   // it's a string again
 
 // TODO: Turn your parsed menu item back into a JSON string and log it with typeof.
+const backToString = JSON.stringify(myParsed);
+console.log("Step 4:", backToString, typeof backToString);
 
 
 // ---------- Extra practice (if you finish early) ----------
 // 1. Make a second truck object with its own describe() method.
 // 2. Pretty JSON: try JSON.stringify(yourItem, null, 2) and compare.
+const item = { name: "taco", price: 4.5 };
+
+console.log(JSON.stringify(item));
+// {"name":"taco","price":4.5}
+
+console.log(JSON.stringify(item, null, 2));
+// {
+//   "name": "taco",
+//   "price": 4.5
+// }
+
+JSON.stringify(item, null, 2)
+//                   ↑     ↑
+//              no filter  indent 2 spaces
