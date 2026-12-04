@@ -16,6 +16,13 @@ console.log("Step 1:", exampleTruck.describe());   // Welcome to Taco Rocket!
 
 // TODO: Make an object for YOUR truck with a name and a describe() method that uses this.name.
 // TODO: Log the result of calling describe().
+const Truck = {
+  name: "Callie's Cuisine",
+  describe: function () {
+    return "Welcome to " + this.name + "!";
+  },
+};
+console.log("Step 1:", Truck.describe());   // Welcome to Callie's Cuisine!
 
 
 // ---------- Step 2: Compare with an arrow function ----------
@@ -31,7 +38,13 @@ console.log("Step 2:", exampleArrowTruck.describe());   // the name is missing!
 // TODO: Add an arrow-function version to YOUR truck and log it.
 // TODO: Write one sentence in a comment: what went wrong with the arrow version?
 // (Hint: arrow functions don't get their own "this".)
-
+const ArrowTruck = {
+  name: "Callie's Cuisine",
+  describe: () => {
+    return "Welcome to " + this.name + "!";
+  },
+};
+console.log("Step 2:", ArrowTruck.describe());   // the name is missing!
 
 // ---------- Step 3: JSON text → JavaScript ----------
 // JSON is text that looks like an object. JSON.parse turns it into a real object.
@@ -42,8 +55,13 @@ console.log("Step 3 text:", exampleJson);
 console.log("Step 3 object:", exampleParsed);
 console.log("Step 3 price:", exampleParsed.price);
 
-// TODO: Write a JSON string for one of YOUR menu items. Parse it. Log one property.
 
+// TODO: Write a JSON string for one of YOUR menu items. Parse it. Log one property.
+const Json = '{"name": "hot dog", "price": 7.5}';
+const Parsed = JSON.parse(Json);
+console.log("Step 3 text:", Json);
+console.log("Step 3 object:", Parsed);
+console.log("Step 3 price:", Parsed.price);
 
 // ---------- Step 4: JavaScript → JSON text ----------
 // Example:
@@ -51,6 +69,8 @@ const exampleBack = JSON.stringify(exampleParsed);
 console.log("Step 4:", exampleBack, typeof exampleBack);   // it's a string again
 
 // TODO: Turn your parsed menu item back into a JSON string and log it with typeof.
+const Back = JSON.stringify(Parsed);
+console.log("Step 4:", Back, typeof Back);   // it's a string again
 
 
 // ---------- Extra practice (if you finish early) ----------

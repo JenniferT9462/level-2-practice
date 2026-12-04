@@ -8,10 +8,10 @@
 
 // First: replace this menu with YOUR truck's menu (keep the same shape).
 const menu = [
-  { name: "Taco", price: 4.5 },
-  { name: "Burrito", price: 9 },
-  { name: "Nachos", price: 6.25 },
-  { name: "Churro", price: 3 },
+  { name: "Hot Dog", price: 7.5 },
+  { name: "Hamburger", price: 8.0 },
+  { name: "Sausage", price: 7.75 },
+  { name: "Cheeseburger", price: 8.5 },
 ];
 
 
@@ -22,10 +22,28 @@ for (let i = 0; i < menu.length; i++) {
   console.log(menu[i].name);
 }
 
+// TODO: Write a for loop that logs every item's PRICE.
+for (let i = 0; i < menu.length; i++) {
+  console.log(menu[i].price);
+}
 // YOUR TURN: log every item's PRICE.
 // Change one thing: .name → .price
 
+for (let i = 0; i < menu.length; i++) {
+  console.log(menu[i].name + " costs $" + menu[i].price);
+}
 
+// ---------- Step 2: forEach ----------
+// Same job, shorter to write. forEach hands you each item, one at a time.
+// Example:
+menu.forEach(function (item) {
+  console.log("forEach:", item.name);
+});
+
+// TODO: Use forEach to log a sentence for each item, like "Taco costs $4.5".
+//menu.forEach(function (item) {
+//  menuText.textContent = menuText.textContent + item.name + ": $" + item.price + "\n";
+//});
 // ---------- Step 2: A sentence for each item ----------
 // EXAMPLE: logs "Taco is on the menu", "Burrito is on the menu"...
 for (let i = 0; i < menu.length; i++) {
@@ -49,6 +67,14 @@ for (let i = 0; i < menu.length; i++) {
 // Change one thing: menu[i].name → menu[i].name + ": $" + menu[i].price
 
 
+// ---------- Step 4: A loop that adds up ----------
+// TODO: Use a for loop to add up every price into a total. Log the total.
+// Hint: start with  let total = 0;  then add each price inside the loop.
+let total = 0;
+for (let i = 0; i < menu.length; i++) {
+  total = total + menu[i].price;
+}
+console.log("Total:", total);
 // ---------- Step 4: Add up a total ----------
 // EXAMPLE: COUNT the items. count starts at 0 BEFORE the loop,
 // and goes up by 1 INSIDE the loop.
